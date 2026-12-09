@@ -1,0 +1,16 @@
+# Runtime caches and local history
+.cache_data/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Frontend dependencies
+ui/node_modules/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env

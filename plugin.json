@@ -1,0 +1,15 @@
+{
+  "name": "office-previewer",
+  "displayName": "Office Document Previewer",
+  "description": "Pratinjau berkas lokal Word (.docx, .doc, .rtf), Excel/CSV (.xlsx, .xlsm, .xls, .csv, .tsv), PDF (.pdf), dan PowerPoint (.pptx, .ppt, .ppsx) dengan rekomendasi otomatis berkas terbaru di PC ini.",
+  "version": "2.0.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Faiz Workspace Tools"
+  },
+  "suggestedPrompts": [
+    "Buka Office Previewer untuk melihat rekomendasi berkas Word, Excel, PDF, dan PowerPoint terbaru di PC ini.",
+    "Buka pratinjau presentasi PowerPoint (.pptx) terbaru saya di Office Previewer.",
+    "Tampilkan isi lembar kerja Excel (.xlsx) terbaru di Office Previewer."
+  ]
+}
