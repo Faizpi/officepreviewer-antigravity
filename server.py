@@ -808,7 +808,7 @@ def convert_word_to_cached_pdf_sync(word_path: Path) -> Path:
 
 def convert_ppt_to_cached_pdf_sync(ppt_path: Path) -> Path:
     st = ppt_path.stat()
-    fingerprint = f"v1_ppt|{str(ppt_path).lower()}|{st.st_mtime_ns}|{st.st_size}"
+    fingerprint = f"v2_ppt_all|{str(ppt_path).lower()}|{st.st_mtime_ns}|{st.st_size}"
     digest = hashlib.sha1(fingerprint.encode("utf-8")).hexdigest()[:20]
     cached_pdf = PDF_CACHE_DIR / f"ppt_{ppt_path.stem[:32]}_{digest}.pdf"
     if cached_pdf.exists() and cached_pdf.stat().st_size > 512:
@@ -829,11 +829,17 @@ def convert_ppt_to_cached_pdf_sync(ppt_path: Path) -> Path:
             ppt = win32com.client.Dispatch("PowerPoint.Application")
             had_open = ppt.Presentations.Count > 0
         pres = ppt.Presentations.Open(str(ppt_path.resolve()), True, False, False)
+        # Ensure hidden/backup slides ("slide cadangan") are included in the PDF preview
+        for i in range(1, pres.Slides.Count + 1):
+            sl = pres.Slides(i)
+            if sl.SlideShowTransition.Hidden:
+                sl.SlideShowTransition.Hidden = 0
         pres.SaveAs(str(cached_pdf), 32)  # ppSaveAsPDF = 32
         return cached_pdf
     finally:
         if pres is not None:
             try:
+                pres.Saved = True
                 pres.Close()
             except Exception:
                 pass
